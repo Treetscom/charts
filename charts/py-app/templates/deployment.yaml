@@ -41,6 +41,9 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.podSecurityContext }}
+      securityContext: {{ . | toYaml | nindent 8 }}
+      {{- end }}
       serviceAccountName: {{ include "py-app.serviceAccountName" . }}
       {{- if .Values.waf.enabled }}
       initContainers:
